@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>轻语 · 内容创作与发布分析系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">轻</div>
+      <div class="brand-text">
+        <div class="brand-name">轻语创作台</div>
+        <div class="brand-sub">小红书 · 轻食探店</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard"><span class="ni">1</span>数据看板</button>
+      <button class="nav-item" data-view="assets"><span class="ni">2</span>素材库</button>
+      <button class="nav-item" data-view="topics"><span class="ni">3</span>选题生成</button>
+      <button class="nav-item" data-view="produce"><span class="ni">4</span>内容生产</button>
+      <button class="nav-item" data-view="schedule"><span class="ni">5</span>发布排期</button>
+      <button class="nav-item" data-view="review"><span class="ni">6</span>数据复盘</button>
+      <button class="nav-item" data-view="engine"><span class="ni">7</span>WorkBuddy 引擎</button>
+    </nav>
+    <div class="loop-hint">
+      <div class="loop-title">闭环反哺</div>
+      <div class="loop-desc">复盘结论会自动影响下一轮选题排序</div>
+    </div>
+    <div class="ai-status" id="aiStatus">
+      <span class="dot"></span><span id="aiStatusText">演示模式</span>
+      <button id="aiConfigBtn" title="配置 API">配置</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="viewTitle">数据看板</h1>
+        <p id="viewSub">一眼看清账号表现与内容闭环</p>
+      </div>
+      <div class="persona-chip">
+        <span class="pc-avatar">轻</span>
+        <div><div class="pc-name">轻语</div><div class="pc-role">都市轻食探店博主</div></div>
+      </div>
+    </header>
+    <section class="content" id="content"></section>
+  </main>
+</div>
+
+<div class="modal" id="apiModal">
+  <div class="modal-card">
+    <h3>配置大模型 API</h3>
+    <p class="modal-note">不填也能用（走演示数据）。填入后，选题与内容生产将走真实大模型调用。Key 仅保存在你本地浏览器，不上传。</p>
+    <label>API 服务商</label>
+    <select id="apiProvider">
+      <option value="deepseek">DeepSeek</option>
+      <option value="dashscope">通义千问 (DashScope)</option>
+      <option value="openai">OpenAI 兼容</option>
+    </select>
+    <label>Base URL</label>
+    <input id="apiBase" placeholder="https://api.deepseek.com/v1">
+    <label>模型名</label>
+    <input id="apiModel" placeholder="deepseek-chat">
+    <label>API Key</label>
+    <input id="apiKey" type="password" placeholder="sk-...">
+    <div class="modal-actions">
+      <button class="btn-ghost" id="apiClear">清除</button>
+      <button class="btn-ghost" id="apiCancel">取消</button>
+      <button class="btn-primary" id="apiSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="importModal">
+  <div class="modal-card" style="max-width:560px">
+    <h3>导入你的真实内容数据</h3>
+    <p class="modal-note">粘贴你已发布内容的真实数据，看板指标、各类表现、选题排序将全部基于真实数字重新计算。数据仅保存在你本地浏览器，不上传。</p>
+    <label>数据（每行一条，逗号分隔：标题,分类,曝光,点赞,收藏,评论）</label>
+    <textarea id="importText" rows="8" placeholder="减脂外卖测评,控卡,52000,3100,2400,186
+周末brunch打卡,颜值打卡,38000,1980,1120,98"></textarea>
+    <div class="modal-note" style="margin-top:6px">
+      <button class="btn-link" id="fillSample">填入示例数据</button> ·
+      分类建议用：控卡 / 性价比 / 实用向 / 颜值打卡 / 避雷（与选题分类对应，便于反哺）
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="importCancel">取消</button>
+      <button class="btn-primary" id="importSave">导入并重算</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
